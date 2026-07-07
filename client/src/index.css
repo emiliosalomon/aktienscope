@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Dark-Theme ist Standard (siehe class="dark" auf <html> in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Kursfarben: Grün = positiv, Rot = negativ (projektweite Konvention) */
+  --color-positive: #22c55e;
+  --color-positive-muted: #16a34a;
+  --color-negative: #ef4444;
+  --color-negative-muted: #dc2626;
+  --color-neutral: #94a3b8;
+
+  /* App-Hintergrund/Oberflächen fürs Dark-Theme */
+  --color-surface: #0f172a;
+  --color-surface-elevated: #1a2438;
+  --color-surface-border: #263248;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-surface text-slate-100 antialiased;
+}

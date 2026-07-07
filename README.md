@@ -7,9 +7,23 @@ aggregierten Gesamt-Einstufung, Chart und aktuellen News.
 
 ## Status
 
-Aktuell: Projektgrundgerüst (Schritt 1). Demo-Modus mit Mock-Daten,
-UI-Komponenten, echte API-Anbindung und ausführliche Setup-Doku folgen in
-den nächsten Schritten.
+Aktuell: Projektgrundgerüst + vollständiger Demo-Modus (Schritte 1–2). Die
+App läuft ohne API-Keys mit realistischen, in sich konsistenten Mock-Daten
+(Kurse, Chart-Historie, technische Indikatoren, Fundamentaldaten,
+Gesamt-Einstufung, News). Echte API-Anbindung (Finnhub/Alpha Vantage) und
+ausführliche Setup-Doku folgen in den nächsten Schritten.
+
+### Demo-Modus
+
+- Zehn Demo-Aktien (u. a. AAPL, MSFT, TSLA, NVDA, SAP, Siemens) mit
+  deterministisch generierten Kursreihen – RSI/MACD/SMA/Stochastik werden
+  aus diesen Kursreihen echt berechnet, nicht zufällig erzeugt.
+- Die Gewichtung der Gesamt-Einstufung ist zentral in `server/src/rating.ts`
+  gekapselt.
+- Marktdatenquellen sind hinter dem `MarketDataProvider`-Interface
+  (`server/src/services/marketData/`) gekapselt; der Mock-Provider lässt
+  sich später durch einen echten Provider ersetzen, ohne dass sich Routen
+  oder Frontend ändern müssen.
 
 ## Struktur
 
